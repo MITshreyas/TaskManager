@@ -1,0 +1,86 @@
+@base = http://localhost:3000/api/tasks
+
+### Create a task
+# @name createTask
+POST {{base}}
+Content-Type: application/json
+
+{
+    "title": "Prepare assignment",
+    "description": "Test REST API endpoints",
+    "isCompleted": false,
+    "dueDate": "2026-12-20"
+}
+
+### Get all tasks
+GET {{base}}
+
+### Get a task by ID
+GET {{base}}/{{createTask.response.body.$._id}}
+
+### Update a task
+PATCH {{base}}/{{createTask.response.body.$._id}}
+Content-Type: application/json
+
+{
+    "isCompleted": true
+}
+
+### Get completed tasks
+GET {{base}}?completed=true
+
+### Get incomplete tasks
+GET {{base}}?completed=false
+
+### Delete a task
+DELETE {{base}}/{{createTask.response.body.$._id}}
+
+### Check deleted task
+GET {{base}}/{{createTask.response.body.$._id}}
+
+### Test missing title
+POST {{base}}
+Content-Type: application/json
+
+{
+    "description": "Task without a title"
+}
+
+### Test empty title
+POST {{base}}
+Content-Type: application/json
+
+{
+    "title": " "
+}
+
+### Test invalid completion status
+POST {{base}}
+Content-Type: application/json
+
+{
+    "title": "Test validation",
+    "isCompleted": "yes"
+}
+
+### Test invalid task ID
+GET {{base}}/invalid-id
+
+### Test invalid JSON
+POST {{base}}
+Content-Type: application/json
+
+{
+    "title":
+}
+
+### Create another task
+POST {{base}}
+Content-Type: application/json
+
+{
+    "title": "Complete Web Development Assignment",
+    "description": "Develop and test the Task Manager REST API",
+    "isCompleted": false,
+    "dueDate": "2026-12-13"
+}
